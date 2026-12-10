@@ -1,0 +1,17 @@
+﻿@model ITI_MVC.Models.ApplicationUser
+
+<h2>Customer Details</h2>
+
+<div class="card p-3">
+    <p><strong>UserName:</strong> @Model.UserName</p>
+    <p><strong>Email:</strong> @Model.Email</p>
+    <p><strong>Phone Number:</strong> @Model.PhoneNumber</p>
+    <p><strong>Address:</strong> @Model.Address</p>
+</div>
+
+<a class="btn btn-secondary mt-2" href="@Url.Action("Index")">Back to List</a>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}

@@ -1,0 +1,51 @@
+﻿@model IEnumerable<ITI_MVC.Models.ApplicationUser>
+
+@{
+    ViewBag.Title = "Customer List";
+}
+
+
+<h2>Customer List</h2>
+
+@{
+    var searchValue = Context.Request.Query["search"];
+}
+<form asp-action="Index" method="get" class="mb-3">
+    <input type="text" name="search" class="form-control" placeholder="Search by name or email..." value="@searchValue" />
+</form>
+
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>UserName</th>
+            <th>Email</th>
+            <th>Phone Number</th>
+            <th>Address</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.UserName</td>
+                <td>@user.Email</td>
+                <td>@user.PhoneNumber</td>
+                <td>@user.Address</td>
+                <td>
+                    <a class="btn btn-sm btn-info" href="@Url.Action("Details", new { id = user.Id })">Details</a>
+                    <a class="btn btn-sm btn-warning" href="@Url.Action("Edit", new { id = user.Id })">Edit</a>
+                    <a class="btn btn-sm btn-danger" href="@Url.Action("Delete", new { id = user.Id })">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+

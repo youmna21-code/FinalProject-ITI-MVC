@@ -1,0 +1,21 @@
+﻿@model ITI_MVC.Models.ApplicationUser
+
+<h2>Delete Customer</h2>
+
+<div class="alert alert-warning">
+    Are you sure you want to delete <strong>@Model.UserName</strong>?
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a class="btn btn-secondary" href="@Url.Action("Index")">Cancel</a>
+</form>
+
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+

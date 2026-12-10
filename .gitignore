@@ -1,0 +1,61 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+artifacts/
+publish/
+*.dll
+*.exe
+*.pdb
+*.cache
+*.log
+*.tlog
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.rsuser
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+*.VC.db
+*.VC.opendb
+TestResults/
+.vstest/
+[Tt]est[Rr]esult*/
+BenchmarkDotNet.Artifacts/
+
+# Rider / VS Code
+.idea/
+*.sln.iml
+.vscode/
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# Local settings and secrets
+# Uncomment this line if you keep real credentials in the local overrides file.
+# appsettings.Development.json
+appsettings.*.local.json
+*.pfx
+*.snk
+secrets.json
+
+# EF Core local tool state
+.ef/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
